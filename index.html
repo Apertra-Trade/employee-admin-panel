@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Apertra Admin · Employee Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/admin.css?v=1">
+</head>
+<body>
+
+<!-- ===================== Sign in ===================== -->
+<div class="signin" id="signin">
+  <form class="signin-card" id="signin-form">
+    <div class="logo-row"><span class="logo-mark">A</span><div><b style="font-family:'Space Grotesk';letter-spacing:.06em">APERTRA</b><div style="font-size:12px;color:var(--muted)">Employee console</div></div></div>
+    <h1>Sign in to Admin</h1>
+    <p>Internal operations only. Every action in this console is written to the audit log with your name on it.</p>
+    <div class="field"><label for="si-email">Work email</label><input id="si-email" type="email" value="priya.nair@apertra.com" autocomplete="username"></div>
+    <div class="field"><label for="si-pass">Password</label><input id="si-pass" type="password" value="demo-password" autocomplete="current-password"></div>
+    <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center;padding:12px">Sign in</button>
+    <p class="signin-note">Demo build: any credentials sign you in as Priya Nair, Trade Operations. Production uses SSO with hardware keys.</p>
+  </form>
+</div>
+
+<!-- ===================== App ===================== -->
+<div class="app" id="app">
+  <aside class="sidebar">
+    <div class="brand"><span class="logo-mark" style="background:#f4f4f2;color:#141414">A</span><div><b>APERTRA</b><small>EMPLOYEE ADMIN</small></div></div>
+    <nav class="side-nav" id="side-nav">
+      <button type="button" data-pane="overview" class="active">Overview</button>
+      <button type="button" data-pane="shipments">Shipments <span class="nbadge" id="nav-holds">1</span></button>
+      <button type="button" data-pane="escrow">Requests &amp; Escrow <span class="nbadge">2</span></button>
+      <button type="button" data-pane="compliance">Compliance <span class="nbadge">4</span></button>
+      <button type="button" data-pane="businesses">Businesses <span class="nbadge">3</span></button>
+      <button type="button" data-pane="corridors">Corridors &amp; States</button>
+      <button type="button" data-pane="payments">Payments</button>
+      <button type="button" data-pane="team">Team &amp; Roles</button>
+      <button type="button" data-pane="audit">Audit log</button>
+      <button type="button" data-pane="settings">Settings</button>
+    </nav>
+    <div class="side-foot"><b>Priya Nair</b>Trade Operations · Toronto<span style="display:block;margin-top:6px"><a href="#" id="signout" style="color:#cfd2d8">Sign out</a></span></div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar"><h2 id="topbar-title">Overview</h2><div class="who"><b>Thursday, November 26, 2026</b>All figures CAD unless marked · Demo data</div></div>
+    <div class="content">
+
+    <!-- ===================== Overview ===================== -->
+    <section class="pane active" id="pane-overview">
+      <div class="cards">
+        <div class="stat"><b>$412,850</b><span>Escrow held right now</span><div class="delta">38 funded trades</div></div>
+        <div class="stat"><b>64</b><span>Shipments in flight</span><div class="delta">7 corridors live</div></div>
+        <div class="stat"><b>4</b><span>Compliance items waiting</span><div class="delta" style="color:var(--amber)">Oldest: 2 days</div></div>
+        <div class="stat"><b>$18,940</b><span>Fee revenue, November</span><div class="delta">1.25% embedded take</div></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3>Attention queue</h3><span class="sp"></span><span class="tag">Sorted by age</span></div>
+        <div class="attn"><span class="dot" style="background:#d92d20"></span><div><b>AP-2041 is on a label hold</b><p>Northwind Foods → Great Lakes Grocery · Maple syrup · US nutrition label revision uploaded by the seller, waiting on compliance review. Freight cannot move until it clears.</p></div><button class="btn btn-sm" data-goto="compliance">Review label</button></div>
+        <div class="attn"><span class="dot" style="background:#e8933c"></span><div><b>Freight variance FV-101 needs a decision</b><p>AP-2039 (Toronto → Rotterdam) weighed 9.6% over declaration. Delta $412, outside the 5% tolerance band. Proposed: seller deduction from payout.</p></div><button class="btn btn-sm" data-goto="escrow">Open case</button></div>
+        <div class="attn"><span class="dot" style="background:#e8933c"></span><div><b>3 businesses are waiting on KYB</b><p>Cascade &amp; Co. (Seattle, WA) and two others submitted verification this week. Exporter approvals need identity, banking and facility checks complete.</p></div><button class="btn btn-sm" data-goto="businesses">Review queue</button></div>
+        <div class="attn"><span class="dot" style="background:#1d4e6b"></span><div><b>Escrow release due on AP-2040</b><p>Delivered in London yesterday and customs cleared. Release of $33,915 to Borough Pantry's supplier side is ready to confirm.</p></div><button class="btn btn-sm" data-goto="escrow">Review release</button></div>
+        <div class="attn"><span class="dot" style="background:#1d4e6b"></span><div><b>First-shipment inspection for AP-2042</b><p>New counterparty pairing (Northwind × Great Lakes, second lane). Inspection partner in Chicago has the booking; report due before freight moves.</p></div><button class="btn btn-sm" data-goto="compliance">View inspection</button></div>
+      </div>
+
+      <div class="grid2">
+        <div class="panel">
+          <div class="panel-head"><h3>Corridor volume, November</h3></div>
+          <table><thead><tr><th>Corridor</th><th class="num">Shipments</th><th class="num">GTV</th></tr></thead><tbody>
+            <tr><td>Canada → United States</td><td class="num">212</td><td class="num">$1,842,000</td></tr>
+            <tr><td>Canada → Netherlands</td><td class="num">96</td><td class="num">$764,500</td></tr>
+            <tr><td>Canada → United Kingdom</td><td class="num">81</td><td class="num">$692,300</td></tr>
+            <tr><td>United States → Canada</td><td class="num">74</td><td class="num">$611,800</td></tr>
+            <tr><td>Canada → Canada</td><td class="num">58</td><td class="num">$388,400</td></tr>
+            <tr><td>Canada → Australia</td><td class="num">19</td><td class="num">$246,900</td></tr>
+            <tr><td>United States → United States</td><td class="num">23</td><td class="num">$198,200</td></tr>
+          </tbody></table>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>Latest audit events</h3><span class="sp"></span><button class="btn btn-sm" data-goto="audit">Full log</button></div>
+          <div id="audit-preview"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Shipments ===================== -->
+    <section class="pane" id="pane-shipments">
+      <div class="panel">
+        <div class="panel-head"><h3>All shipments</h3><span class="sp"></span><span class="tag">Network-wide · click a row for detail</span></div>
+        <div class="toolbar">
+          <input type="search" id="ship-q" placeholder="Search ID, business, goods or route" style="min-width:280px">
+          <select id="ship-status"><option value="">Any status</option><option>Hold: label</option><option>In preparation</option><option>In transit</option><option>Customs</option><option>Delivered</option><option>Released</option></select>
+          <select id="ship-corridor"><option value="">Any corridor</option><option>CA → US</option><option>CA → NL</option><option>CA → UK</option><option>CA → CA</option><option>CA → AU</option><option>US → CA</option><option>US → US</option></select>
+        </div>
+        <table><thead><tr><th>ID</th><th>Route</th><th>Parties</th><th>Goods</th><th class="num">Value</th><th>Status</th></tr></thead>
+        <tbody id="ship-tbody"></tbody></table>
+        <p class="sub" id="ship-count" style="margin-top:10px"></p>
+      </div>
+    </section>
+
+    <!-- ===================== Shipment detail ===================== -->
+    <section class="pane" id="pane-shipment">
+      <div class="panel">
+        <div class="panel-head"><h3 id="sd-title">Shipment</h3><span class="sp"></span><span class="status" id="sd-status"></span><button class="btn btn-sm" data-goto="shipments">Back to shipments</button></div>
+        <p class="sub" id="sd-sub"></p>
+        <div class="kv" id="sd-kv"></div>
+        <div class="grid2">
+          <div>
+            <h3 style="font-size:16px;margin-bottom:4px">Timeline</h3>
+            <div class="timeline" id="sd-timeline"></div>
+          </div>
+          <div>
+            <h3 style="font-size:16px;margin-bottom:4px">Compliance checks</h3>
+            <div id="sd-checks"></div>
+            <h3 style="font-size:16px;margin:16px 0 4px">Escrow</h3>
+            <p class="sub" id="sd-escrow" style="margin:0"></p>
+          </div>
+        </div>
+        <div id="sd-actions" style="margin-top:18px;border-top:1px solid var(--line);padding-top:16px"></div>
+      </div>
+    </section>
+
+    <!-- ===================== Requests & Escrow ===================== -->
+    <section class="pane" id="pane-escrow">
+      <div class="cards">
+        <div class="stat"><b>$412,850</b><span>Held in escrow</span><div class="delta">38 trades</div></div>
+        <div class="stat"><b>$96,420</b><span>Released this week</span><div class="delta">11 settlements</div></div>
+        <div class="stat"><b>$1,204</b><span>Refunded this week</span><div class="delta">Freight under-runs + 1 cancellation</div></div>
+        <div class="stat"><b>2</b><span>Variance cases open</span><div class="delta" style="color:var(--amber)">1 awaiting seller</div></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3>Buy requests</h3><span class="sp"></span><span class="tag">Funded requests become shipments; unfunded ones expire</span></div>
+        <table><thead><tr><th>Request</th><th>Buyer → Supplier</th><th>Goods</th><th class="num">Escrow</th><th>State</th></tr></thead><tbody>
+          <tr><td class="mono">RB-1044</td><td>Borough Pantry → Northwind Foods</td><td>Pantry gift sets ×600</td><td class="num">$30,540</td><td><span class="status st-blue">Funded · awaiting shipment</span></td></tr>
+          <tr><td class="mono">RB-1043</td><td>Great Lakes Grocery → Northwind Foods</td><td>Maple syrup ×900</td><td class="num">$36,000</td><td><span class="status st-green">Shipment AP-2042 created</span></td></tr>
+          <tr><td class="mono">RB-1042</td><td>Northwind Foods → Prairie Grains</td><td>Prairie oats ×500 bags</td><td class="num">$9,858</td><td><span class="status st-blue">Funded · supplier confirming</span></td></tr>
+          <tr><td class="mono">RB-1041</td><td>Harbour Pantry → Northwind Foods</td><td>Wildflower honey ×400</td><td class="num">$15,800</td><td><span class="status st-amber">Interest shown · not funded</span></td></tr>
+          <tr><td class="mono">RB-1039</td><td>De Markt BV → Coastal Catch</td><td>Sea scallops ×120 cases</td><td class="num">$32,160</td><td><span class="status st-green">Shipment AP-2037 created</span></td></tr>
+        </tbody></table>
+        <p class="sub" style="margin-top:10px">Escrow is held by the regulated payments partner, never by Apertra. Release trigger: customs clearance plus delivery confirmation.</p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3>Freight variance cases</h3><span class="sp"></span><span class="tag">Tolerance band: 5%</span></div>
+        <p class="sub">Quoted freight is firm for the buyer. Inside the band, the partner honours the quote. Outside it, the shipment pauses at pickup and the delta is owned by whoever declared wrong. Under-runs refund to the buyer automatically at release; Apertra never keeps the difference.</p>
+        <div id="variance-list">
+          <div class="attn" data-case="FV-101"><span class="dot" style="background:#e8933c"></span><div><b>FV-101 · AP-2039 · Toronto → Rotterdam</b><p>Declared 4,800 kg, actual 5,260 kg (+9.6%). Freight delta <b>+$412</b>. Evidence: partner scale record and pallet photos on file. Proposed: deduct $412 from the seller's payout at release.</p></div><span style="margin-left:auto;display:flex;gap:8px;flex:0 0 auto"><button class="btn btn-sm btn-primary" data-variance="deduct">Apply seller deduction</button><button class="btn btn-sm" data-variance="topup">Ask buyer to top up</button></span></div>
+          <div class="attn" data-case="FV-102"><span class="dot" style="background:#1d4e6b"></span><div><b>FV-102 · AP-2036 · Toronto → Chicago</b><p>Freight came in <b>$86 under</b> quote. Refund of $86 to the buyer is queued and pays out automatically with the release settlement.</p></div><span class="status st-blue" style="margin-left:auto">Refund queued</span></div>
+          <div class="attn" data-case="FV-103"><span class="dot" style="background:#2f6b4f"></span><div><b>FV-103 · AP-2035 · Montreal → London</b><p>Actual weight +2.1%, inside the tolerance band. Absorbed by the partner at the quoted rate. No action needed.</p></div><span class="status st-green" style="margin-left:auto">Absorbed</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3>Release due</h3></div>
+        <div class="attn" id="release-ap2040"><span class="dot" style="background:#1d4e6b"></span><div><b>AP-2040 · Northwind Foods → Borough Pantry · $33,915</b><p>Customs cleared in London, delivery confirmed yesterday. Goods $32,400 · freight $1,515 · fee already netted. Ready to release to the seller.</p></div><button class="btn btn-sm btn-primary" id="release-btn" style="margin-left:auto">Release escrow</button></div>
+      </div>
+    </section>
+
+    <!-- ===================== Compliance ===================== -->
+    <section class="pane" id="pane-compliance">
+      <div class="callout" style="margin-bottom:18px"><b>Classification is the liability core.</b> Every HS classification carries licensed broker review, an audit trail and E&amp;O cover. Nothing in these queues can be approved by the business that submitted it, and every decision needs a note.</div>
+
+      <div class="panel">
+        <div class="panel-head"><h3>Label reviews</h3><span class="sp"></span><span class="tag">A label hold stops freight, not the trade</span></div>
+        <div id="label-queue">
+          <div class="attn" data-queue="LBL-2041"><span class="dot" style="background:#d92d20"></span><div style="flex:1"><b>LBL-2041 · AP-2041 · US nutrition label, maple syrup</b><p>Northwind uploaded the revised FDA-format label (with the Added Sugars line) on Nov 25. Compare against the destination requirements and the previous version, then decide. AP-2041 stays on hold until this clears.</p><input class="note-input" placeholder="Decision note (required)" data-note></div><span style="display:flex;gap:8px;flex:0 0 auto"><button class="btn btn-sm btn-primary" data-decide="approve">Approve and lift hold</button><button class="btn btn-sm" data-decide="changes">Request changes</button></span></div>
+          <div class="attn" data-queue="LBL-118"><span class="dot" style="background:#e8933c"></span><div style="flex:1"><b>LBL-118 · UK label, pantry gift sets (Borough Pantry order)</b><p>First UK-format label from this seller. Check allergen declarations and net-weight placement against the UK pack on file.</p><input class="note-input" placeholder="Decision note (required)" data-note></div><span style="display:flex;gap:8px;flex:0 0 auto"><button class="btn btn-sm btn-primary" data-decide="approve">Approve</button><button class="btn btn-sm" data-decide="changes">Request changes</button></span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3>Classification reviews</h3><span class="sp"></span><span class="tag">Broker-reviewed</span></div>
+        <div id="class-queue">
+          <div class="attn" data-queue="CLS-331"><span class="dot" style="background:#e8933c"></span><div style="flex:1"><b>CLS-331 · Maple mustard · proposed HS 2103.30</b><p>Northwind's new line. Broker review: prepared mustard vs mustard flour distinction decides the heading. Duty impact US 0% either way; the audit trail is what matters.</p><input class="note-input" placeholder="Decision note (required)" data-note></div><span style="display:flex;gap:8px;flex:0 0 auto"><button class="btn btn-sm btn-primary" data-decide="approve">Confirm HS 2103.30</button><button class="btn btn-sm" data-decide="changes">Send back</button></span></div>
+          <div class="attn" data-queue="CLS-329"><span class="dot" style="background:#e8933c"></span><div style="flex:1"><b>CLS-329 · Skincare gift sets · proposed HS 3304.99</b><p>Coastal Catch trial line for the Detroit lane. Mixed retail set: classification follows the component that gives the set its essential character.</p><input class="note-input" placeholder="Decision note (required)" data-note></div><span style="display:flex;gap:8px;flex:0 0 auto"><button class="btn btn-sm btn-primary" data-decide="approve">Confirm HS 3304.99</button><button class="btn btn-sm" data-decide="changes">Send back</button></span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3>Inspections</h3><span class="sp"></span><span class="tag">Partner: pre-shipment inspection network</span></div>
+        <table><thead><tr><th>Shipment</th><th>Trigger</th><th>Partner</th><th>Status</th></tr></thead><tbody>
+          <tr><td class="mono">AP-2042</td><td>First shipment, new counterparty pairing</td><td>Chicago inspection partner</td><td><span class="status st-amber">Booked · report due Nov 28</span></td></tr>
+          <tr><td class="mono">AP-2039</td><td>Weight variance follow-up (FV-101)</td><td>Toronto inspection partner</td><td><span class="status st-blue">Completed · evidence in FV-101</span></td></tr>
+          <tr><td class="mono">AP-2044</td><td>Value over $25,000, new exporter</td><td>Halifax inspection partner</td><td><span class="status st-amber">To book</span></td></tr>
+        </tbody></table>
+      </div>
+    </section>
+
+    <!-- ===================== Businesses ===================== -->
+    <section class="pane" id="pane-businesses">
+      <div class="panel">
+        <div class="panel-head"><h3>Verification queue (KYB)</h3><span class="sp"></span><span class="tag">Exporters: Canada + IL, MI, TX, OH, NY, WA · Importers: anywhere</span></div>
+        <div id="kyb-queue">
+          <div class="attn" data-queue="KYB-88"><span class="dot" style="background:#e8933c"></span><div style="flex:1"><b>Cascade &amp; Co. · Seattle, Washington · Exporter applicant</b><p>Identity and banking verified. Facility check (cold storage) is the last open item; partner report uploaded Nov 25.</p></div><span style="display:flex;gap:8px;flex:0 0 auto"><button class="btn btn-sm btn-primary" data-kyb="approve">Approve exporter</button><button class="btn btn-sm" data-kyb="docs">Request documents</button></span></div>
+          <div class="attn" data-queue="KYB-89"><span class="dot" style="background:#e8933c"></span><div style="flex:1"><b>Lone Star Pantry · Austin, Texas · Exporter applicant</b><p>Identity verified. Banking confirmation pending from their bank; facility check not yet booked.</p></div><span style="display:flex;gap:8px;flex:0 0 auto"><button class="btn btn-sm btn-primary" data-kyb="approve">Approve exporter</button><button class="btn btn-sm" data-kyb="docs">Request documents</button></span></div>
+          <div class="attn" data-queue="KYB-90"><span class="dot" style="background:#e8933c"></span><div style="flex:1"><b>Maritime Grocery Group · Halifax, Nova Scotia · Importer applicant</b><p>Importer-only onboarding: identity and banking verified, trade references checked. No facility check needed for importers.</p></div><span style="display:flex;gap:8px;flex:0 0 auto"><button class="btn btn-sm btn-primary" data-kyb="approve">Approve importer</button><button class="btn btn-sm" data-kyb="docs">Request documents</button></span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3>Business directory</h3></div>
+        <table><thead><tr><th>Business</th><th>Based</th><th>Eligibility</th><th>Plan</th><th class="num">Volume YTD</th><th>Standing</th></tr></thead><tbody>
+          <tr><td><b>Northwind Foods Co.</b></td><td>Toronto, Canada</td><td><span class="tag">Exporter · Canada</span></td><td>Scale $749/mo</td><td class="num">$412,800</td><td><span class="status st-green">Good · 92% compliance</span></td></tr>
+          <tr><td><b>Great Lakes Grocery</b></td><td>Chicago, US (IL)</td><td><span class="tag">Exporter · US launch state</span> <span class="tag">Importer</span></td><td>Growth $299/mo</td><td class="num">$286,400</td><td><span class="status st-green">Good</span></td></tr>
+          <tr><td><b>Lakeshore Provisions</b></td><td>Detroit, US (MI)</td><td><span class="tag">Exporter · US launch state</span></td><td>Starter</td><td class="num">$97,300</td><td><span class="status st-green">Good</span></td></tr>
+          <tr><td><b>Prairie Grains Co.</b></td><td>Saskatoon, Canada</td><td><span class="tag">Exporter · Canada</span></td><td>Growth $299/mo</td><td class="num">$154,900</td><td><span class="status st-green">Good</span></td></tr>
+          <tr><td><b>Coastal Catch Seafood</b></td><td>Halifax, Canada</td><td><span class="tag">Exporter · Canada</span></td><td>Growth $299/mo</td><td class="num">$121,600</td><td><span class="status st-green">Good</span></td></tr>
+          <tr><td><b>Borough Pantry</b></td><td>London, UK</td><td><span class="tag">Receive-only country</span> <span class="tag">Importer</span></td><td>Free (buyer)</td><td class="num">$88,200</td><td><span class="status st-green">Good</span></td></tr>
+          <tr><td><b>De Markt BV</b></td><td>Rotterdam, Netherlands</td><td><span class="tag">Receive-only country</span> <span class="tag">Importer</span></td><td>Free (buyer)</td><td class="num">$71,200</td><td><span class="status st-green">Good</span></td></tr>
+          <tr><td><b>Harbour Pantry</b></td><td>Sydney, Australia</td><td><span class="tag">Receive-only country</span> <span class="tag">Importer</span></td><td>Free (buyer)</td><td class="num">$22,300</td><td><span class="status st-blue">New · matched Nov 25</span></td></tr>
+          <tr><td><b>Pacific Rim Imports</b></td><td>Los Angeles, US (CA)</td><td><span class="tag">Importer only · state not enabled</span></td><td>Free (buyer)</td><td class="num">$203,500</td><td><span class="status st-green">Good</span></td></tr>
+        </tbody></table>
+      </div>
+    </section>
+
+    <!-- ===================== Corridors & States ===================== -->
+    <section class="pane" id="pane-corridors">
+      <div class="panel">
+        <div class="panel-head"><h3>Live corridors</h3><span class="sp"></span><span class="tag">7 lanes · NZ fast-follow</span></div>
+        <table><thead><tr><th>Corridor</th><th>Agreement</th><th class="num">Shipments (Nov)</th><th class="num">GTV (Nov)</th><th>Status</th></tr></thead><tbody>
+          <tr><td>Canada → Canada</td><td>Domestic</td><td class="num">58</td><td class="num">$388,400</td><td><span class="status st-green">Live</span></td></tr>
+          <tr><td>Canada → United States</td><td>CUSMA</td><td class="num">212</td><td class="num">$1,842,000</td><td><span class="status st-green">Live</span></td></tr>
+          <tr><td>Canada → United Kingdom</td><td>Canada-UK TCA</td><td class="num">81</td><td class="num">$692,300</td><td><span class="status st-green">Live</span></td></tr>
+          <tr><td>Canada → Netherlands</td><td>CETA</td><td class="num">96</td><td class="num">$764,500</td><td><span class="status st-green">Live</span></td></tr>
+          <tr><td>Canada → Australia</td><td>CPTPP</td><td class="num">19</td><td class="num">$246,900</td><td><span class="status st-green">Live</span></td></tr>
+          <tr><td>United States → Canada</td><td>CUSMA</td><td class="num">74</td><td class="num">$611,800</td><td><span class="status st-green">Live</span></td></tr>
+          <tr><td>United States → United States</td><td>Domestic</td><td class="num">23</td><td class="num">$198,200</td><td><span class="status st-green">Live</span></td></tr>
+          <tr><td>Canada → New Zealand</td><td>CPTPP</td><td class="num">0</td><td class="num">$0</td><td><span class="status st-blue">Fast-follow · broker pack in build</span></td></tr>
+          <tr><td>US → UK / NL / AU</td><td>US agreements</td><td class="num">0</td><td class="num">$0</td><td><span class="status st-amber">Phase 2 · after Canada lanes proven</span></td></tr>
+          <tr><td>UK / NL / AU as origins</td><td>Various</td><td class="num">0</td><td class="num">$0</td><td><span class="status st-amber">Receive-only for now</span></td></tr>
+        </tbody></table>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3>US state rollout</h3><span class="sp"></span><span class="tag">Gating is operational, not legal</span></div>
+        <p class="sub">A state enables when its structure checklist is complete: freight pickup and consolidation coverage, an inspection partner within reach, returns handling, and concierge capacity. Importing is open in every state from day one.</p>
+        <table><thead><tr><th>State</th><th>Imports from Canada</th><th>Structure checklist</th><th>Exporting</th></tr></thead><tbody>
+          <tr><td><b>Illinois</b></td><td>$58B / yr</td><td>4 of 4 complete</td><td><span class="status st-green">Enabled</span></td></tr>
+          <tr><td><b>Michigan</b></td><td>$41B / yr</td><td>4 of 4 complete</td><td><span class="status st-green">Enabled</span></td></tr>
+          <tr><td><b>Texas</b></td><td>$35B / yr</td><td>4 of 4 complete</td><td><span class="status st-green">Enabled</span></td></tr>
+          <tr><td><b>Ohio</b></td><td>$18B / yr</td><td>4 of 4 complete</td><td><span class="status st-green">Enabled</span></td></tr>
+          <tr><td><b>New York</b></td><td>$17B / yr</td><td>4 of 4 complete</td><td><span class="status st-green">Enabled</span></td></tr>
+          <tr><td><b>Washington</b></td><td>$16B / yr</td><td>4 of 4 complete</td><td><span class="status st-green">Enabled</span></td></tr>
+          <tr><td><b>Minnesota</b></td><td>$13B / yr</td><td>3 of 4 · returns handling open</td><td><button class="btn btn-sm" disabled>Enable when complete</button></td></tr>
+          <tr><td><b>Pennsylvania</b></td><td>$13B / yr</td><td>2 of 4 · inspection partner open</td><td><button class="btn btn-sm" disabled>Enable when complete</button></td></tr>
+          <tr><td>All other states</td><td>varies</td><td>Not started</td><td><span class="status">Importer only</span></td></tr>
+        </tbody></table>
+      </div>
+    </section>
+
+    <!-- ===================== Payments ===================== -->
+    <section class="pane" id="pane-payments">
+      <div class="cards">
+        <div class="stat"><b>$18,940</b><span>Fee revenue, November</span><div class="delta">1.25% of GTV, embedded</div></div>
+        <div class="stat"><b>$3,150</b><span>Memberships billed, November</span><div class="delta">Credited against fees</div></div>
+        <div class="stat"><b>$96,420</b><span>Seller payouts this week</span><div class="delta">11 settlements</div></div>
+        <div class="stat"><b>$1,204</b><span>Refunds this week</span><div class="delta">To buyers, automatic</div></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>Recent settlements</h3><span class="sp"></span><span class="tag">Via the payments partner · Apertra never holds funds</span></div>
+        <table><thead><tr><th>Shipment</th><th>Seller</th><th class="num">Goods</th><th class="num">Freight</th><th class="num">Fee (1.25%)</th><th class="num">Paid out</th><th>State</th></tr></thead><tbody>
+          <tr><td class="mono">AP-2035</td><td>Northwind Foods</td><td class="num">$28,400</td><td class="num">$1,940</td><td class="num">$355</td><td class="num">$30,340</td><td><span class="status st-green">Settled</span></td></tr>
+          <tr><td class="mono">AP-2037</td><td>Coastal Catch</td><td class="num">$32,160</td><td class="num">$1,480</td><td class="num">$402</td><td class="num">$33,640</td><td><span class="status st-green">Settled</span></td></tr>
+          <tr><td class="mono">AP-2033</td><td>Prairie Grains</td><td class="num">$18,900</td><td class="num">$860</td><td class="num">$236</td><td class="num">$19,760</td><td><span class="status st-green">Settled</span></td></tr>
+          <tr><td class="mono">AP-2040</td><td>Northwind Foods</td><td class="num">$32,400</td><td class="num">$1,515</td><td class="num">$405</td><td class="num">$33,915</td><td><span class="status st-amber">Release due</span></td></tr>
+          <tr><td class="mono">AP-2039</td><td>Northwind Foods</td><td class="num">$31,600</td><td class="num">$2,180</td><td class="num">$395</td><td class="num">$33,780</td><td><span class="status st-blue">In transit · variance FV-101</span></td></tr>
+        </tbody></table>
+        <p class="sub" style="margin-top:10px">Membership is credited against the month's transaction fees: Northwind's $749 Scale fee is fully absorbed in November, so their membership cost after credit is $0.</p>
+      </div>
+    </section>
+
+    <!-- ===================== Team ===================== -->
+    <section class="pane" id="pane-team">
+      <div class="panel">
+        <div class="panel-head"><h3>Employees</h3><span class="sp"></span><button class="btn btn-sm" id="invite-btn">Invite employee</button></div>
+        <table><thead><tr><th>Name</th><th>Role</th><th>Scope</th><th>Last active</th></tr></thead><tbody id="team-tbody">
+          <tr><td><b>Priya Nair</b> (you)</td><td>Trade Operations Lead</td><td>Shipments, escrow, corridors</td><td>Now</td></tr>
+          <tr><td><b>Marcus Webb</b></td><td>Compliance Lead</td><td>Classification, labels, inspections</td><td>12 min ago</td></tr>
+          <tr><td><b>Sofia Reyes</b></td><td>Support Lead</td><td>Businesses, cases</td><td>1 hr ago</td></tr>
+          <tr><td><b>Daniel Kim</b></td><td>Operations Analyst</td><td>Shipments, payments</td><td>Yesterday</td></tr>
+          <tr><td><b>Amara Osei</b></td><td>Administrator</td><td>Everything, incl. settings and team</td><td>Yesterday</td></tr>
+        </tbody></table>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>Roles and permissions</h3></div>
+        <table><thead><tr><th>Permission</th><th>Administrator</th><th>Trade Ops</th><th>Compliance</th><th>Support</th></tr></thead><tbody>
+          <tr><td>Release escrow</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+          <tr><td>Decide label / classification reviews</td><td>Yes</td><td>No</td><td>Yes</td><td>No</td></tr>
+          <tr><td>Apply freight variance deductions</td><td>Yes</td><td>Yes</td><td>No</td><td>No</td></tr>
+          <tr><td>Approve KYB</td><td>Yes</td><td>No</td><td>Yes</td><td>No</td></tr>
+          <tr><td>Enable a US state</td><td>Yes</td><td>No</td><td>No</td><td>No</td></tr>
+          <tr><td>Manage team and settings</td><td>Yes</td><td>No</td><td>No</td><td>No</td></tr>
+        </tbody></table>
+        <p class="sub" style="margin-top:10px">Segregation rule: nobody can approve a compliance item submitted by a business they onboarded, and nobody can both create and release the same escrow payment.</p>
+      </div>
+    </section>
+
+    <!-- ===================== Audit ===================== -->
+    <section class="pane" id="pane-audit">
+      <div class="panel">
+        <div class="panel-head"><h3>Audit log</h3><span class="sp"></span><span class="tag">Append-only · kept 7 years</span></div>
+        <div id="audit-list"></div>
+      </div>
+    </section>
+
+    <!-- ===================== Settings ===================== -->
+    <section class="pane" id="pane-settings">
+      <div class="panel">
+        <div class="panel-head"><h3>Platform settings</h3><span class="sp"></span><span class="tag">Administrator only</span></div>
+        <div class="checkline"><div><b>Escrow release trigger</b><div style="color:var(--muted);font-size:13.5px">Funds release when customs clearance and delivery are both confirmed.</div></div><span class="st"><span class="status st-dark">Clearance + delivery</span></span></div>
+        <div class="checkline"><div><b>Freight tolerance band</b><div style="color:var(--muted);font-size:13.5px">Variance inside the band is absorbed at the quoted rate; outside it, the shipment pauses at pickup.</div></div><span class="st"><span class="status st-dark">5%</span></span></div>
+        <div class="checkline"><div><b>Inspection triggers</b><div style="color:var(--muted);font-size:13.5px">First shipment with a new counterparty, or any shipment over the value threshold, books a pre-shipment inspection.</div></div><span class="st"><span class="status st-dark">New pairing · over $25,000</span></span></div>
+        <div class="checkline"><div><b>Label holds</b><div style="color:var(--muted);font-size:13.5px">A missing or unapproved destination label places the shipment on Hold: label automatically. Freight cannot be booked against a held shipment.</div></div><span class="st"><span class="status st-dark">Automatic</span></span></div>
+        <div class="checkline"><div><b>Transaction fee</b><div style="color:var(--muted);font-size:13.5px">Embedded in FX, escrow and freight on every trade. Membership fees credit against it monthly.</div></div><span class="st"><span class="status st-dark">1.25%</span></span></div>
+        <div class="checkline"><div><b>State gating</b><div style="color:var(--muted);font-size:13.5px">Exporting enables per state when the structure checklist completes. Importing is never gated.</div></div><span class="st"><span class="status st-dark">6 states enabled</span></span></div>
+      </div>
+      <div class="callout"><b>Demo note:</b> this console runs on sample data in the browser, like the customer workspace. In production it sits behind SSO, talks to the same services as the workspace, and every action here writes to the audit log you can see in this build.</div>
+    </section>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="assets/admin.js?v=1"></script>
+</body>
+</html>
