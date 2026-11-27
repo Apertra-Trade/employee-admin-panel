@@ -31,7 +31,7 @@
   renderAudit();
 
   /* ---------------- Navigation ---------------- */
-  var TITLES = { overview: 'Overview', shipments: 'Shipments', shipment: 'Shipment detail', escrow: 'Requests & Escrow', compliance: 'Compliance', businesses: 'Businesses', corridors: 'Corridors & States', payments: 'Payments', team: 'Team & Roles', audit: 'Audit log', settings: 'Settings' };
+  var TITLES = { overview: 'Overview', shipments: 'Shipments', shipment: 'Shipment detail', escrow: 'Requests & Escrow', compliance: 'Compliance', businesses: 'Businesses', corridors: 'Corridors & States', insights: 'Insights', payments: 'Payments', team: 'Team & Roles', audit: 'Audit log', settings: 'Settings' };
   function go(id) {
     document.querySelectorAll('.pane').forEach(function (p) { p.classList.remove('active'); });
     var pane = el('pane-' + id); if (pane) pane.classList.add('active');
@@ -66,23 +66,23 @@
       checks: [['HS classification 1702.20', 'Approved', 'st-green'], ['CUSMA origin declaration', 'On file', 'st-green'], ['US nutrition label', 'Approved version on file', 'st-green'], ['Pre-shipment inspection', 'Booked · report due Nov 28', 'st-amber']],
       timeline: [['✓', 'Created from RB-1043', 'Buyer, goods, terms and freight locked from the funded request'], ['✓', 'Escrow confirmed', 'Funded before creation, per the request-only rule'], ['·', 'Inspection', 'Chicago partner booked', 'off'], ['·', 'Freight pickup', 'After inspection report', 'off']] },
     { id: 'AP-2039', route: 'Toronto → Rotterdam', corridor: 'CA → NL', from: 'Northwind Foods', to: 'De Markt BV', goods: 'Wildflower honey, 340 g jars', value: 31600, freight: 2180, fee: 395, status: 'In transit', st: 'st-blue',
-      escrow: 'Funded $34,175 · variance case FV-101 open (freight delta $412 undecided)',
+      carrier: 'Maersk (ocean)', tracking: 'MAEU 611208-7', trackUrl: 'https://www.maersk.com/tracking/', lastScan: 'Departed Montreal · on the water · ETA Rotterdam Dec 2', escrow: 'Funded $34,175 · variance case FV-101 open (freight delta $412 undecided)',
       checks: [['HS classification 0409.00', 'Approved', 'st-green'], ['CETA origin declaration', 'On file', 'st-green'], ['EU labelling', 'Approved', 'st-green'], ['Weight check', 'Actual +9.6% vs declared · FV-101', 'st-amber']],
       timeline: [['✓', 'Escrow funded', 'Nov 12'], ['✓', 'Picked up and weighed', '5,260 kg actual vs 4,800 kg declared · variance opened'], ['✓', 'Departed Montreal', 'Ocean, due Rotterdam Dec 2'], ['·', 'Customs, Rotterdam', 'CETA entry pre-lodged', 'off']] },
     { id: 'AP-2040', route: 'Toronto → London', corridor: 'CA → UK', from: 'Northwind Foods', to: 'Borough Pantry', goods: 'Pantry gift sets ×500', value: 32400, freight: 1515, fee: 405, status: 'Delivered', st: 'st-green',
-      escrow: '$33,915 ready to release · cleared and delivered',
+      carrier: 'DHL Global Forwarding (air)', tracking: 'HAWB 123-8841 2205', trackUrl: 'https://www.dhl.com/global-en/home/tracking.html', lastScan: 'Delivered, London · Nov 25', escrow: '$33,915 ready to release · cleared and delivered',
       checks: [['HS classification (mixed set)', 'Approved', 'st-green'], ['TCA origin declaration', 'On file', 'st-green'], ['UK labelling', 'Approved (LBL-117)', 'st-green']],
       timeline: [['✓', 'Escrow funded', 'Nov 10'], ['✓', 'Cleared, London', 'TCA entry accepted Nov 24'], ['✓', 'Delivered', 'Signed by Borough Pantry Nov 25'], ['·', 'Escrow release', 'Due · see Requests & Escrow', 'off']] },
     { id: 'AP-2038', route: 'Toronto → Rotterdam', corridor: 'CA → NL', from: 'Northwind Foods', to: 'De Markt BV', goods: 'Wildflower honey ×800 jars', value: 31600, freight: 2050, fee: 395, status: 'Customs', st: 'st-amber',
-      escrow: 'Funded · releases on clearance + delivery',
+      carrier: 'Maersk (ocean)', tracking: 'MAEU 570311-2', trackUrl: 'https://www.maersk.com/tracking/', lastScan: 'Arrived Rotterdam · Nov 24 · in customs', escrow: 'Funded · releases on clearance + delivery',
       checks: [['HS classification 0409.00', 'Approved', 'st-green'], ['CETA origin declaration', 'On file', 'st-green'], ['EU labelling', 'Approved', 'st-green']],
       timeline: [['✓', 'Escrow funded', 'Nov 8'], ['✓', 'Arrived Rotterdam', 'Nov 24'], ['·', 'Customs entry', 'Broker reviewing one line', 'off']] },
     { id: 'AP-2027', route: 'Toronto → Detroit', corridor: 'CA → US', from: 'Northwind Foods', to: 'Lakeshore Provisions', goods: 'Skincare gift sets (trial)', value: 14750, freight: 640, fee: 184, status: 'Released', st: 'st-dark',
-      escrow: 'Settled Oct 31 · paid out in full',
+      carrier: 'Day & Ross (road)', tracking: 'PRO 7791 204 558', trackUrl: 'https://dayross.com', lastScan: 'Delivered, Detroit · Oct 29', escrow: 'Settled Oct 31 · paid out in full',
       checks: [['HS classification 3304.99', 'Approved', 'st-green'], ['CUSMA origin declaration', 'On file', 'st-green'], ['US labelling', 'Approved', 'st-green']],
       timeline: [['✓', 'Escrow funded', 'Oct 20'], ['✓', 'Delivered, Detroit', 'Oct 29'], ['✓', 'Escrow released', 'Oct 31']] },
     { id: 'AP-2045', route: 'Detroit → Toronto', corridor: 'US → CA', from: 'Lakeshore Provisions', to: 'Northwind Foods', goods: 'Artisan cheese selection ×200 cases', value: 47200, freight: 1320, fee: 590, status: 'In transit', st: 'st-blue',
-      escrow: 'Funded by Northwind (buyer) · releases on clearance + delivery',
+      carrier: 'Day & Ross (road)', tracking: 'PRO 9012 663 410', trackUrl: 'https://dayross.com', lastScan: 'Picked up, Detroit · border entry pre-lodged at Windsor', escrow: 'Funded by Northwind (buyer) · releases on clearance + delivery',
       checks: [['HS classification 0406.90', 'Approved', 'st-green'], ['CUSMA origin declaration', 'On file', 'st-green'], ['CFIA import requirements', 'Met', 'st-green']],
       timeline: [['✓', 'Created from funded request', 'Nov 24'], ['✓', 'Picked up, Detroit', 'Road freight, 2 to 4 days'], ['·', 'Border entry, Windsor', 'Pre-lodged', 'off']] },
     { id: 'AP-2044', route: 'Halifax → Toronto', corridor: 'CA → CA', from: 'Coastal Catch', to: 'Northwind Foods', goods: 'Sea scallops ×120 cases', value: 32160, freight: 1180, fee: 402, status: 'In preparation', st: 'st-blue',
@@ -127,6 +127,16 @@
       return '<div class="checkline"><span>' + c[0] + '</span><span class="st"><span class="status ' + c[2] + '">' + c[1] + '</span></span></div>';
     }).join('');
     el('sd-escrow').textContent = s.escrow;
+    var tk = el('sd-track');
+    if (s.carrier) {
+      tk.innerHTML = '<div class="checkline"><span>Carrier</span><span class="st"><b>' + s.carrier + '</b></span></div>' +
+        '<div class="checkline"><span>Tracking number</span><span class="st mono">' + s.tracking + '</span></div>' +
+        '<div class="checkline"><span>Last carrier scan</span><span class="st">' + s.lastScan + '</span></div>' +
+        '<p style="margin:10px 0;font-size:13.5px;color:var(--muted)">Employees track on the carrier’s own system; Apertra does not run a separate map. Scans also stream into the customer timeline automatically.</p>' +
+        '<a class="btn btn-sm btn-primary" href="' + s.trackUrl + '" target="_blank" rel="noopener">Track on the carrier’s site</a>';
+    } else {
+      tk.innerHTML = '<p style="margin:0;font-size:14px;color:var(--ink2)">No carrier yet. The freight partner and tracking number are assigned when freight books' + (s.id === 'AP-2041' ? ', which the label hold currently blocks.' : ' (after the inspection step).') + '</p>';
+    }
     var act = el('sd-actions');
     if (s.id === 'AP-2041') {
       act.innerHTML = '<b>Admin actions</b><p class="sub">The label hold lifts from the Compliance queue when LBL-2041 is approved. Freight booking stays blocked until then.</p><button class="btn" data-goto="compliance">Go to the label review</button>';

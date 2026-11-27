@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/admin.css?v=1">
+<link rel="stylesheet" href="assets/admin.css?v=2">
 </head>
 <body>
 
@@ -37,6 +37,7 @@
       <button type="button" data-pane="compliance">Compliance <span class="nbadge">4</span></button>
       <button type="button" data-pane="businesses">Businesses <span class="nbadge">3</span></button>
       <button type="button" data-pane="corridors">Corridors &amp; States</button>
+      <button type="button" data-pane="insights">Insights</button>
       <button type="button" data-pane="payments">Payments</button>
       <button type="button" data-pane="team">Team &amp; Roles</button>
       <button type="button" data-pane="audit">Audit log</button>
@@ -118,6 +119,8 @@
             <div id="sd-checks"></div>
             <h3 style="font-size:16px;margin:16px 0 4px">Escrow</h3>
             <p class="sub" id="sd-escrow" style="margin:0"></p>
+            <h3 style="font-size:16px;margin:16px 0 4px">Carrier tracking</h3>
+            <div id="sd-track"></div>
           </div>
         </div>
         <div id="sd-actions" style="margin-top:18px;border-top:1px solid var(--line);padding-top:16px"></div>
@@ -193,6 +196,36 @@
 
     <!-- ===================== Businesses ===================== -->
     <section class="pane" id="pane-businesses">
+      <div class="cards">
+        <div class="stat"><b>214</b><span>Businesses on the network</span><div class="delta">+18 this month</div></div>
+        <div class="stat"><b>74</b><span>Exporters</span><div class="delta">Canada 48 · US launch states 26</div></div>
+        <div class="stat"><b>169</b><span>Importers and buyers</span><div class="delta">Every US state + 4 countries</div></div>
+        <div class="stat"><b>5</b><span>Countries with members</span><div class="delta">CA · US · UK · NL · AU</div></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3>Businesses by location</h3><span class="sp"></span><span class="tag">Dual-role businesses count as both exporter and importer</span></div>
+        <table><thead><tr><th>Location</th><th class="num">Businesses</th><th class="num">Exporters</th><th class="num">Importers</th><th>Exporting status</th></tr></thead><tbody>
+          <tr><td>Toronto &amp; GTA, Ontario</td><td class="num">41</td><td class="num">22</td><td class="num">28</td><td><span class="status st-green">Enabled</span></td></tr>
+          <tr><td>Montreal, Quebec</td><td class="num">16</td><td class="num">9</td><td class="num">11</td><td><span class="status st-green">Enabled</span></td></tr>
+          <tr><td>Vancouver, British Columbia</td><td class="num">11</td><td class="num">6</td><td class="num">8</td><td><span class="status st-green">Enabled</span></td></tr>
+          <tr><td>Halifax, Nova Scotia</td><td class="num">6</td><td class="num">4</td><td class="num">3</td><td><span class="status st-green">Enabled</span></td></tr>
+          <tr><td>Saskatoon, Saskatchewan</td><td class="num">5</td><td class="num">4</td><td class="num">2</td><td><span class="status st-green">Enabled</span></td></tr>
+          <tr><td>Rest of Canada</td><td class="num">9</td><td class="num">3</td><td class="num">7</td><td><span class="status st-green">Enabled</span></td></tr>
+          <tr><td>Chicago, Illinois</td><td class="num">19</td><td class="num">7</td><td class="num">15</td><td><span class="status st-green">Enabled (launch state)</span></td></tr>
+          <tr><td>Detroit, Michigan</td><td class="num">14</td><td class="num">5</td><td class="num">11</td><td><span class="status st-green">Enabled (launch state)</span></td></tr>
+          <tr><td>Houston &amp; Austin, Texas</td><td class="num">12</td><td class="num">4</td><td class="num">9</td><td><span class="status st-green">Enabled (launch state)</span></td></tr>
+          <tr><td>New York, New York</td><td class="num">11</td><td class="num">4</td><td class="num">9</td><td><span class="status st-green">Enabled (launch state)</span></td></tr>
+          <tr><td>Seattle, Washington</td><td class="num">8</td><td class="num">3</td><td class="num">6</td><td><span class="status st-green">Enabled (launch state)</span></td></tr>
+          <tr><td>Columbus, Ohio</td><td class="num">7</td><td class="num">3</td><td class="num">5</td><td><span class="status st-green">Enabled (launch state)</span></td></tr>
+          <tr><td>Other US states</td><td class="num">23</td><td class="num">0</td><td class="num">23</td><td><span class="status">Importer only</span></td></tr>
+          <tr><td>London, United Kingdom</td><td class="num">15</td><td class="num">0</td><td class="num">15</td><td><span class="status st-blue">Receive-only country</span></td></tr>
+          <tr><td>Rotterdam, Netherlands</td><td class="num">9</td><td class="num">0</td><td class="num">9</td><td><span class="status st-blue">Receive-only country</span></td></tr>
+          <tr><td>Sydney, Australia</td><td class="num">8</td><td class="num">0</td><td class="num">8</td><td><span class="status st-blue">Receive-only country</span></td></tr>
+          <tr style="font-weight:700"><td>Total</td><td class="num">214</td><td class="num">74</td><td class="num">169</td><td></td></tr>
+        </tbody></table>
+      </div>
+
       <div class="panel">
         <div class="panel-head"><h3>Verification queue (KYB)</h3><span class="sp"></span><span class="tag">Exporters: Canada + IL, MI, TX, OH, NY, WA · Importers: anywhere</span></div>
         <div id="kyb-queue">
@@ -250,6 +283,48 @@
           <tr><td><b>Pennsylvania</b></td><td>$13B / yr</td><td>2 of 4 · inspection partner open</td><td><button class="btn btn-sm" disabled>Enable when complete</button></td></tr>
           <tr><td>All other states</td><td>varies</td><td>Not started</td><td><span class="status">Importer only</span></td></tr>
         </tbody></table>
+      </div>
+    </section>
+
+    <!-- ===================== Insights ===================== -->
+    <section class="pane" id="pane-insights">
+      <div class="callout" style="margin-bottom:18px"><b>Why this page exists:</b> when Apertra adds shipping capacity, broker coverage or a new corridor, it should go where the trade already is. These are the routes and products carrying the network, and the demand signals pulling on the ones that are not open yet.</div>
+
+      <div class="panel">
+        <div class="panel-head"><h3>Top routes, November</h3><span class="sp"></span><span class="tag">City pairs, ranked by shipments</span></div>
+        <table><thead><tr><th>Route</th><th style="width:26%">Share of shipments</th><th class="num">Shipments</th><th class="num">GTV</th><th class="num">Avg transit</th><th>Trend</th></tr></thead><tbody>
+          <tr><td><b>Toronto → Chicago</b> <span class="tag">CA → US</span></td><td><div class="bar"><i style="width:100%"></i></div></td><td class="num">96</td><td class="num">$812,000</td><td class="num">3.1 days</td><td><span class="status st-green">+14% MoM</span></td></tr>
+          <tr><td><b>Toronto → Rotterdam</b> <span class="tag">CA → NL</span></td><td><div class="bar"><i style="width:88%"></i></div></td><td class="num">84</td><td class="num">$701,000</td><td class="num">13.4 days</td><td><span class="status st-green">+11% MoM</span></td></tr>
+          <tr><td><b>Montreal → London</b> <span class="tag">CA → UK</span></td><td><div class="bar"><i style="width:67%"></i></div></td><td class="num">64</td><td class="num">$548,000</td><td class="num">9.8 days</td><td><span class="status st-green">+9% MoM</span></td></tr>
+          <tr><td><b>Detroit → Toronto</b> <span class="tag">US → CA</span></td><td><div class="bar"><i style="width:55%"></i></div></td><td class="num">53</td><td class="num">$466,000</td><td class="num">2.6 days</td><td><span class="status st-green">+18% MoM</span></td></tr>
+          <tr><td><b>Toronto → London</b> <span class="tag">CA → UK</span></td><td><div class="bar"><i style="width:44%"></i></div></td><td class="num">42</td><td class="num">$371,000</td><td class="num">10.6 days</td><td><span class="status st-green">+6% MoM</span></td></tr>
+          <tr><td><b>Halifax → Rotterdam</b> <span class="tag">CA → NL</span></td><td><div class="bar"><i style="width:31%"></i></div></td><td class="num">30</td><td class="num">$298,000</td><td class="num">11.2 days</td><td><span class="status st-blue">Cold chain heavy</span></td></tr>
+          <tr><td><b>Toronto → Sydney</b> <span class="tag">CA → AU</span></td><td><div class="bar"><i style="width:20%"></i></div></td><td class="num">19</td><td class="num">$246,900</td><td class="num">19.5 days</td><td><span class="status st-green">+22% MoM</span></td></tr>
+          <tr><td><b>Saskatoon → Toronto</b> <span class="tag">CA → CA</span></td><td><div class="bar"><i style="width:17%"></i></div></td><td class="num">16</td><td class="num">$121,000</td><td class="num">4.2 days</td><td><span class="status">Steady</span></td></tr>
+        </tbody></table>
+        <p class="sub" style="margin-top:10px">Capacity read: the Great Lakes road lanes (Toronto to Chicago, Detroit to Toronto) are the volume backbone and the first place to lock in dedicated freight capacity. Ocean capacity to Rotterdam is the second priority; Sydney is small but the fastest-growing lane on the network.</p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3>Top products, November</h3><span class="sp"></span><span class="tag">By shipments across all corridors</span></div>
+        <table><thead><tr><th>Product</th><th>HS</th><th class="num">Shipments</th><th class="num">GTV</th><th>Top corridor</th><th>Watch-outs</th></tr></thead><tbody>
+          <tr><td><b>Maple syrup</b></td><td class="mono">1702.20</td><td class="num">148</td><td class="num">$1,120,000</td><td>CA → US</td><td>US label format (recurring holds)</td></tr>
+          <tr><td><b>Wildflower honey</b></td><td class="mono">0409.00</td><td class="num">92</td><td class="num">$684,000</td><td>CA → NL</td><td>Biosecurity on AU lane</td></tr>
+          <tr><td><b>Pantry gift sets</b></td><td class="mono">Mixed</td><td class="num">76</td><td class="num">$512,000</td><td>CA → UK</td><td>Component classification reviews</td></tr>
+          <tr><td><b>Rolled oats and grains</b></td><td class="mono">1104.12</td><td class="num">64</td><td class="num">$402,000</td><td>CA → US</td><td>None recurring</td></tr>
+          <tr><td><b>Seafood, cold chain</b></td><td class="mono">0306 / 0307</td><td class="num">41</td><td class="num">$388,000</td><td>CA → NL</td><td>Temperature excursions, 2 this month</td></tr>
+          <tr><td><b>Machinery parts</b></td><td class="mono">8483.40</td><td class="num">18</td><td class="num">$342,000</td><td>US → CA</td><td>High value per shipment</td></tr>
+          <tr><td><b>Skincare and beauty</b></td><td class="mono">3304.99</td><td class="num">33</td><td class="num">$296,000</td><td>CA → US</td><td>Claims and labelling per market</td></tr>
+          <tr><td><b>Cheese and cured meats</b></td><td class="mono">0406 / 1601</td><td class="num">27</td><td class="num">$251,000</td><td>US → CA</td><td>CFIA import requirements</td></tr>
+        </tbody></table>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h3>Demand pulling on routes that are not open yet</h3><span class="sp"></span><span class="tag">Signals, ranked</span></div>
+        <div class="attn"><span class="dot" style="background:#d92d20"></span><div><b>Minnesota exporters are waiting on structure, not demand</b><p>9 Minnesota businesses have completed importer onboarding and asked for exporting. The only open checklist item is returns handling. This is the cheapest corridor unlock on the board.</p></div><button class="btn btn-sm" data-goto="corridors">Open rollout</button></div>
+        <div class="attn"><span class="dot" style="background:#e8933c"></span><div><b>Canada to New Zealand requests are accumulating</b><p>14 Canadian exporters have a saved NZ lane interest, mostly honey and wine-adjacent food. Supports the fast-follow sequencing behind Australia.</p></div><button class="btn btn-sm" data-goto="corridors">Open rollout</button></div>
+        <div class="attn"><span class="dot" style="background:#e8933c"></span><div><b>US launch-state exporters keep asking for the UK</b><p>11 requests this month for US to UK, which needs its own compliance pack (no US-UK FTA). Phase 2 candidate, and the lightest of the three US-international packs.</p></div><button class="btn btn-sm" data-goto="corridors">Open rollout</button></div>
+        <div class="attn"><span class="dot" style="background:#1d4e6b"></span><div><b>California is the largest importer-only pool</b><p>23 California businesses import through Apertra today, the biggest single-state pool that cannot export yet. Watch it as the leading indicator for the next state wave after Minnesota and Pennsylvania.</p></div><button class="btn btn-sm" data-goto="businesses">See locations</button></div>
       </div>
     </section>
 
@@ -327,6 +402,6 @@
 </div>
 
 <div class="toast" id="toast" role="status"></div>
-<script src="assets/admin.js?v=1"></script>
+<script src="assets/admin.js?v=2"></script>
 </body>
 </html>
