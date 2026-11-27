@@ -110,6 +110,45 @@
   });
   renderShipments();
 
+  /* ---------- Business directory: search + filters ---------- */
+  var BUSINESSES = [
+    { name: 'Northwind Foods Co.', based: 'Toronto, Canada', country: 'Canada', role: 'exporter', tags: '<span class="tag">Exporter · Canada</span>', plan: 'Scale $749/mo', planGroup: 'Scale', vol: 412800, standing: 'good', standingHtml: '<span class="status st-green">Good · 92% compliance</span>' },
+    { name: 'Great Lakes Grocery', based: 'Chicago, US (IL)', country: 'United States', role: 'both', tags: '<span class="tag">Exporter · US launch state</span> <span class="tag">Importer</span>', plan: 'Growth $299/mo', planGroup: 'Growth', vol: 286400, standing: 'good', standingHtml: '<span class="status st-green">Good</span>' },
+    { name: 'Pacific Rim Imports', based: 'Los Angeles, US (CA)', country: 'United States', role: 'importer', tags: '<span class="tag">Importer only · state not enabled</span>', plan: 'Free (buyer)', planGroup: 'Free', vol: 203500, standing: 'good', standingHtml: '<span class="status st-green">Good</span>' },
+    { name: 'Prairie Grains Co.', based: 'Saskatoon, Canada', country: 'Canada', role: 'exporter', tags: '<span class="tag">Exporter · Canada</span>', plan: 'Growth $299/mo', planGroup: 'Growth', vol: 154900, standing: 'good', standingHtml: '<span class="status st-green">Good</span>' },
+    { name: 'Cascade Trading Co.', based: 'Vancouver, Canada', country: 'Canada', role: 'exporter', tags: '<span class="tag">Exporter · Canada</span>', plan: 'Growth $299/mo', planGroup: 'Growth', vol: 134200, standing: 'good', standingHtml: '<span class="status st-green">Good</span>' },
+    { name: 'Coastal Catch Seafood', based: 'Halifax, Canada', country: 'Canada', role: 'exporter', tags: '<span class="tag">Exporter · Canada</span>', plan: 'Growth $299/mo', planGroup: 'Growth', vol: 121600, standing: 'good', standingHtml: '<span class="status st-green">Good</span>' },
+    { name: 'Midwest Natural Foods', based: 'Chicago, US (IL)', country: 'United States', role: 'importer', tags: '<span class="tag">Importer</span>', plan: 'Growth $299/mo', planGroup: 'Growth', vol: 118700, standing: 'good', standingHtml: '<span class="status st-green">Good</span>' },
+    { name: 'Lakeshore Provisions', based: 'Detroit, US (MI)', country: 'United States', role: 'exporter', tags: '<span class="tag">Exporter · US launch state</span>', plan: 'Starter', planGroup: 'Starter', vol: 97300, standing: 'good', standingHtml: '<span class="status st-green">Good</span>' },
+    { name: 'Maple & Main Foods', based: 'Montreal, Canada', country: 'Canada', role: 'exporter', tags: '<span class="tag">Exporter · Canada</span>', plan: 'Growth $299/mo', planGroup: 'Growth', vol: 96700, standing: 'good', standingHtml: '<span class="status st-green">Good</span>' },
+    { name: 'Borough Pantry', based: 'London, UK', country: 'United Kingdom', role: 'importer', tags: '<span class="tag">Receive-only country</span> <span class="tag">Importer</span>', plan: 'Free (buyer)', planGroup: 'Free', vol: 88200, standing: 'good', standingHtml: '<span class="status st-green">Good</span>' },
+    { name: 'De Markt BV', based: 'Rotterdam, Netherlands', country: 'Netherlands', role: 'importer', tags: '<span class="tag">Receive-only country</span> <span class="tag">Importer</span>', plan: 'Free (buyer)', planGroup: 'Free', vol: 71200, standing: 'good', standingHtml: '<span class="status st-green">Good</span>' },
+    { name: 'Windy City Organics', based: 'Chicago, US (IL)', country: 'United States', role: 'importer', tags: '<span class="tag">Importer</span>', plan: 'Free (buyer)', planGroup: 'Free', vol: 41200, standing: 'watch', standingHtml: '<span class="status st-amber">Watch · 1 open case</span>' },
+    { name: 'Harbour Pantry', based: 'Sydney, Australia', country: 'Australia', role: 'importer', tags: '<span class="tag">Receive-only country</span> <span class="tag">Importer</span>', plan: 'Free (buyer)', planGroup: 'Free', vol: 22300, standing: 'new', standingHtml: '<span class="status st-blue">New · matched Nov 25</span>' }
+  ];
+  function renderBiz() {
+    var q = el('biz-q').value.trim().toLowerCase();
+    var role = el('biz-role').value, country = el('biz-country').value;
+    var plan = el('biz-plan').value, standing = el('biz-standing').value;
+    var rows = BUSINESSES.filter(function (b) {
+      if (q && (b.name + ' ' + b.based).toLowerCase().indexOf(q) === -1) return false;
+      if (role === 'exporter' && !(b.role === 'exporter' || b.role === 'both')) return false;
+      if (role === 'importer' && !(b.role === 'importer' || b.role === 'both')) return false;
+      if (country && b.country !== country) return false;
+      if (plan && b.planGroup !== plan) return false;
+      if (standing && b.standing !== standing) return false;
+      return true;
+    });
+    el('biz-rows').innerHTML = rows.map(function (b) {
+      return '<tr><td><b>' + b.name + '</b></td><td>' + b.based + '</td><td>' + b.tags + '</td><td>' + b.plan + '</td><td class="num">' + money(b.vol) + '</td><td>' + b.standingHtml + '</td></tr>';
+    }).join('') || '<tr><td colspan="6" style="color:var(--muted)">No businesses match those filters.</td></tr>';
+    el('biz-count').textContent = rows.length + ' of ' + BUSINESSES.length + ' shown (demo set; production shows all 214).';
+  }
+  ['biz-q', 'biz-role', 'biz-country', 'biz-plan', 'biz-standing'].forEach(function (id) {
+    el(id).addEventListener('input', renderBiz); el(id).addEventListener('change', renderBiz);
+  });
+  renderBiz();
+
   function openShipment(id) {
     var s = SHIPMENTS.filter(function (x) { return x.id === id; })[0]; if (!s) return;
     el('sd-title').textContent = s.id + ' · ' + s.route;

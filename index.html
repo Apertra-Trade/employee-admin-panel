@@ -9,12 +9,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/admin.css?v=2">
+<link rel="stylesheet" href="assets/admin.css?v=3">
 </head>
 <body>
 
 <!-- ===================== Sign in ===================== -->
 <div class="signin" id="signin">
+  <div class="signin-left">
   <form class="signin-card" id="signin-form">
     <div class="logo-row"><span class="logo-mark">A</span><div><b style="font-family:'Space Grotesk';letter-spacing:.06em">APERTRA</b><div style="font-size:12px;color:var(--muted)">Employee console</div></div></div>
     <h1>Sign in to Admin</h1>
@@ -24,6 +25,10 @@
     <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center;padding:12px">Sign in</button>
     <p class="signin-note">Demo build: any credentials sign you in as Priya Nair, Trade Operations. Production uses SSO with hardware keys.</p>
   </form>
+  </div>
+  <div class="signin-photo" aria-hidden="true">
+    <div class="signin-photo-cap"><b>Toronto to Rotterdam, on one set of rails.</b><span>214 businesses · 7 live corridors · $1.94M moved in November</span></div>
+  </div>
 </div>
 
 <!-- ===================== App ===================== -->
@@ -32,10 +37,10 @@
     <div class="brand"><span class="logo-mark" style="background:#f4f4f2;color:#141414">A</span><div><b>APERTRA</b><small>EMPLOYEE ADMIN</small></div></div>
     <nav class="side-nav" id="side-nav">
       <button type="button" data-pane="overview" class="active">Overview</button>
-      <button type="button" data-pane="shipments">Shipments <span class="nbadge" id="nav-holds">1</span></button>
-      <button type="button" data-pane="escrow">Requests &amp; Escrow <span class="nbadge">2</span></button>
-      <button type="button" data-pane="compliance">Compliance <span class="nbadge">4</span></button>
-      <button type="button" data-pane="businesses">Businesses <span class="nbadge">3</span></button>
+      <button type="button" data-pane="shipments">Shipments <span class="ndot" id="nav-holds" title="Needs attention"></span></button>
+      <button type="button" data-pane="escrow">Requests &amp; Escrow <span class="ndot" title="Needs attention"></span></button>
+      <button type="button" data-pane="compliance">Compliance <span class="ndot" title="Needs attention"></span></button>
+      <button type="button" data-pane="businesses">Businesses <span class="ndot" title="Needs attention"></span></button>
       <button type="button" data-pane="corridors">Corridors &amp; States</button>
       <button type="button" data-pane="insights">Insights</button>
       <button type="button" data-pane="payments">Payments</button>
@@ -236,18 +241,15 @@
       </div>
 
       <div class="panel">
-        <div class="panel-head"><h3>Business directory</h3></div>
-        <table><thead><tr><th>Business</th><th>Based</th><th>Eligibility</th><th>Plan</th><th class="num">Volume YTD</th><th>Standing</th></tr></thead><tbody>
-          <tr><td><b>Northwind Foods Co.</b></td><td>Toronto, Canada</td><td><span class="tag">Exporter · Canada</span></td><td>Scale $749/mo</td><td class="num">$412,800</td><td><span class="status st-green">Good · 92% compliance</span></td></tr>
-          <tr><td><b>Great Lakes Grocery</b></td><td>Chicago, US (IL)</td><td><span class="tag">Exporter · US launch state</span> <span class="tag">Importer</span></td><td>Growth $299/mo</td><td class="num">$286,400</td><td><span class="status st-green">Good</span></td></tr>
-          <tr><td><b>Lakeshore Provisions</b></td><td>Detroit, US (MI)</td><td><span class="tag">Exporter · US launch state</span></td><td>Starter</td><td class="num">$97,300</td><td><span class="status st-green">Good</span></td></tr>
-          <tr><td><b>Prairie Grains Co.</b></td><td>Saskatoon, Canada</td><td><span class="tag">Exporter · Canada</span></td><td>Growth $299/mo</td><td class="num">$154,900</td><td><span class="status st-green">Good</span></td></tr>
-          <tr><td><b>Coastal Catch Seafood</b></td><td>Halifax, Canada</td><td><span class="tag">Exporter · Canada</span></td><td>Growth $299/mo</td><td class="num">$121,600</td><td><span class="status st-green">Good</span></td></tr>
-          <tr><td><b>Borough Pantry</b></td><td>London, UK</td><td><span class="tag">Receive-only country</span> <span class="tag">Importer</span></td><td>Free (buyer)</td><td class="num">$88,200</td><td><span class="status st-green">Good</span></td></tr>
-          <tr><td><b>De Markt BV</b></td><td>Rotterdam, Netherlands</td><td><span class="tag">Receive-only country</span> <span class="tag">Importer</span></td><td>Free (buyer)</td><td class="num">$71,200</td><td><span class="status st-green">Good</span></td></tr>
-          <tr><td><b>Harbour Pantry</b></td><td>Sydney, Australia</td><td><span class="tag">Receive-only country</span> <span class="tag">Importer</span></td><td>Free (buyer)</td><td class="num">$22,300</td><td><span class="status st-blue">New · matched Nov 25</span></td></tr>
-          <tr><td><b>Pacific Rim Imports</b></td><td>Los Angeles, US (CA)</td><td><span class="tag">Importer only · state not enabled</span></td><td>Free (buyer)</td><td class="num">$203,500</td><td><span class="status st-green">Good</span></td></tr>
-        </tbody></table>
+        <div class="panel-head"><h3>Business directory</h3><span class="sp"></span><span class="sub" id="biz-count"></span></div>
+        <div class="toolbar">
+          <input type="search" id="biz-q" placeholder="Search by name or city" style="min-width:210px">
+          <select id="biz-role"><option value="">All roles</option><option value="exporter">Exporters</option><option value="importer">Importers</option></select>
+          <select id="biz-country"><option value="">All countries</option><option>Canada</option><option>United States</option><option>United Kingdom</option><option>Netherlands</option><option>Australia</option></select>
+          <select id="biz-plan"><option value="">All plans</option><option>Starter</option><option>Growth</option><option>Scale</option><option>Enterprise</option><option>Free</option></select>
+          <select id="biz-standing"><option value="">All standings</option><option value="good">Good</option><option value="watch">Watch</option><option value="new">New</option></select>
+        </div>
+        <table><thead><tr><th>Business</th><th>Based</th><th>Eligibility</th><th>Plan</th><th class="num">Volume YTD</th><th>Standing</th></tr></thead><tbody id="biz-rows"></tbody></table>
       </div>
     </section>
 
@@ -402,6 +404,6 @@
 </div>
 
 <div class="toast" id="toast" role="status"></div>
-<script src="assets/admin.js?v=2"></script>
+<script src="assets/admin.js?v=3"></script>
 </body>
 </html>
