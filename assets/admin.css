@@ -1,5 +1,5 @@
 /* Apertra Employee Admin: internal operations console.
-   Same brand language as the customer workspace (black, Space Grotesk,
+   Same brand language as the customer workspace (black, IBM Plex Sans,
    Inter, IBM Plex Mono for IDs and figures), denser: this is a work tool. */
 :root{
   --bg:#f6f6f4; --card:#ffffff; --ink:#252a31; --ink2:#3d434d; --muted:#5d646e;
@@ -11,7 +11,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
-h1,h2,h3{font-family:'Space Grotesk',sans-serif;color:#21262e;margin:0}
+h1,h2,h3{font-family:'IBM Plex Sans',sans-serif;color:#21262e;margin:0}
 .mono{font-family:'IBM Plex Mono',monospace}
 button{font:inherit}
 a{color:inherit}
@@ -23,11 +23,11 @@ a{color:inherit}
 .signin-photo{background:url('ship-terminal.jpg') center/cover no-repeat;position:relative;min-height:100vh}
 .signin-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(10,12,16,.74),rgba(10,12,16,0) 55%)}
 .signin-photo-cap{position:absolute;left:28px;right:28px;bottom:26px;z-index:1;color:#fff}
-.signin-photo-cap b{display:block;font-family:'Space Grotesk',sans-serif;font-size:22px;line-height:1.25}
+.signin-photo-cap b{display:block;font-family:'IBM Plex Sans',sans-serif;font-size:22px;line-height:1.25}
 .signin-photo-cap span{display:block;margin-top:6px;font-size:13.5px;color:rgba(255,255,255,.85)}
 @media (max-width:900px){.signin{grid-template-columns:1fr}.signin-photo{display:none}}
 .signin-card .logo-row{display:flex;align-items:center;gap:10px;margin-bottom:6px}
-.logo-mark{width:34px;height:34px;border-radius:9px;background:var(--dark);color:#fff;display:grid;place-items:center;font-family:'Space Grotesk';font-weight:700;font-size:19px}
+.logo-mark{width:34px;height:34px;border-radius:9px;background:var(--dark);color:#fff;display:grid;place-items:center;font-family:'IBM Plex Sans';font-weight:700;font-size:19px}
 .signin-card h1{font-size:24px}
 .signin-card p{color:var(--muted);margin:6px 0 20px;font-size:14.5px}
 .field{margin-bottom:14px}
@@ -40,7 +40,7 @@ a{color:inherit}
 .app.on{display:grid;grid-template-columns:232px 1fr}
 .sidebar{background:var(--dark);color:#e8e8e6;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
 .sidebar .brand{padding:18px 18px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #26282f}
-.sidebar .brand b{font-family:'Space Grotesk';letter-spacing:.06em;font-size:16px;color:#fff}
+.sidebar .brand b{font-family:'IBM Plex Sans';letter-spacing:.06em;font-size:16px;color:#fff}
 .sidebar .brand small{display:block;color:#9ba1ab;font-size:11px;letter-spacing:.04em}
 .side-nav{padding:12px 10px;display:flex;flex-direction:column;gap:2px;overflow-y:auto}
 .side-nav button{background:none;border:0;color:#cfd2d8;text-align:left;padding:9px 12px;border-radius:10px;cursor:pointer;font-size:14.5px;display:flex;align-items:center;gap:10px;width:100%}
@@ -69,7 +69,7 @@ a{color:inherit}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
 @media(max-width:1000px){.cards{grid-template-columns:1fr 1fr}}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
-.stat b{font-size:25px;font-family:'Space Grotesk';display:block}
+.stat b{font-size:25px;font-family:'IBM Plex Sans';display:block}
 .stat span{font-size:13.5px;color:var(--muted)}
 .stat .delta{font-size:12.5px;font-weight:700;color:var(--ok)}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin-bottom:18px}
